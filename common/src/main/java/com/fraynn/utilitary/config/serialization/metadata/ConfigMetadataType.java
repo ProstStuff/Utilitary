@@ -1,7 +1,7 @@
 package com.fraynn.utilitary.config.serialization.metadata;
 
-import com.mojang.serialization.Codec;
 import com.fraynn.utilitary.config.serialization.Comment;
+import com.mojang.serialization.Codec;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;
 

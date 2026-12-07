@@ -16,15 +16,23 @@ import java.util.Map;
 public class NeoForgeClientHelper implements IClientHelper {
     public static final Map<String, List<LazyPhantom<KeyMapping>>> QUEUE = new HashMap<>();
 
+    @Deprecated
     public void registerFor(String modId, IEventBus bus) {
-        bus.addListener(RegisterKeyMappingsEvent.class, event -> {
-            List<LazyPhantom<KeyMapping>> mappings = QUEUE.get(modId);
+        registerNeoForge(modId, bus);
+    }
 
-            if (mappings == null) return;
+    @Override
+    public void registerNeoForge(String modId, Object eventBus) {
+        if (eventBus instanceof IEventBus bus) {
+            bus.addListener(RegisterKeyMappingsEvent.class, event -> {
+                List<LazyPhantom<KeyMapping>> mappings = QUEUE.get(modId);
 
-            mappings.forEach(keyMapping -> event.register(keyMapping.get()));
-            QUEUE.remove(modId);
-        });
+                if (mappings == null) return;
+
+                mappings.forEach(keyMapping -> event.register(keyMapping.get()));
+                QUEUE.remove(modId);
+            });
+        }
     }
 
     @Override

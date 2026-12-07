@@ -1,15 +1,15 @@
 package com.fraynn.utilitary.config.serialization.format;
 
-import com.mojang.serialization.DynamicOps;
-import de.marhali.json5.Json5;
-import de.marhali.json5.Json5Element;
-import de.marhali.json5.Json5Object;
-import de.marhali.json5.config.DuplicateKeyStrategy;
 import com.fraynn.utilitary.config.ConfigConstants;
 import com.fraynn.utilitary.config.ConfigType;
 import com.fraynn.utilitary.config.serialization.Comment;
 import com.fraynn.utilitary.config.serialization.format.ops.Json5Ops;
 import com.fraynn.utilitary.config.serialization.metadata.ConfigMetadata;
+import com.mojang.serialization.DynamicOps;
+import de.marhali.json5.Json5;
+import de.marhali.json5.Json5Element;
+import de.marhali.json5.Json5Object;
+import de.marhali.json5.config.DuplicateKeyStrategy;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;

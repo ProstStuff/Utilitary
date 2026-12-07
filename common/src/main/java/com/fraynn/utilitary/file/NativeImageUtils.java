@@ -1,7 +1,7 @@
 package com.fraynn.utilitary.file;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import com.fraynn.utilitary.Utilitary;
+import com.mojang.blaze3d.platform.NativeImage;
 import org.jspecify.annotations.Nullable;
 
 import java.io.ByteArrayInputStream;

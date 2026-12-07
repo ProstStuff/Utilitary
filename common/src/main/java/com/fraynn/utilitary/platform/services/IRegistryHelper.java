@@ -1,8 +1,9 @@
 package com.fraynn.utilitary.platform.services;
 
+import com.fraynn.utilitary.platform.PlatformSpecificRegistration;
+import com.fraynn.utilitary.platform.RegistryEntry;
 import com.fraynn.utilitary.platform.RegistryPair;
 import com.fraynn.utilitary.platform.ServiceUtil;
-import com.fraynn.utilitary.platform.RegistryEntry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,7 +19,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-public interface IRegistryHelper {
+public interface IRegistryHelper extends PlatformSpecificRegistration {
     IRegistryHelper INSTANCE = ServiceUtil.load(IRegistryHelper.class);
 
     <T> RegistryEntry<T> register(Registry<? super T> registry, Identifier id, Supplier<T> value);

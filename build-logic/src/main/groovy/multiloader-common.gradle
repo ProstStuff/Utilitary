@@ -24,7 +24,7 @@ tasks.named("jar", Jar) {
 }
 
 tasks.named("sourcesJar", Jar) {
-    enabled = false
+    enabled = true
     archiveFileName.set("${mod_id}-${version}+${mod_jar_version}-${project.name}-sources.jar")
 }
 

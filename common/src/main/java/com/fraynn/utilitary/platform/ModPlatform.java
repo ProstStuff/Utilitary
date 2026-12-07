@@ -19,13 +19,17 @@ public enum ModPlatform implements StringRepresentable {
         return this.id.equals(id) || this.displayName.equals(id);
     }
 
-    @Override
-    public String toString() {
+    public String getDisplayName() {
         return displayName;
     }
 
     @Override
-    public @NonNull String getSerializedName() {
+    public String toString() {
         return id;
+    }
+
+    @Override
+    public @NonNull String getSerializedName() {
+        return displayName;
     }
 }

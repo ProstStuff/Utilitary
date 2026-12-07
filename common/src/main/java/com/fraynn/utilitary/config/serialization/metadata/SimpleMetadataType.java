@@ -1,8 +1,8 @@
 package com.fraynn.utilitary.config.serialization.metadata;
 
+import com.fraynn.utilitary.config.serialization.Comment;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import com.fraynn.utilitary.config.serialization.Comment;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.NonNull;

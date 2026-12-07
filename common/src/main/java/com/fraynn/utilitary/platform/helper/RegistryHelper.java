@@ -20,19 +20,23 @@ public interface RegistryHelper {
         return IRegistryHelper.INSTANCE.register(registry, id, value);
     }
 
-    static  <I extends Item> RegistryEntry<I> registerItem(Identifier id, Function<Item.Properties, I> factory, Consumer<Item.Properties> propertyBuilder) {
+    static <I extends Item> RegistryEntry<I> registerItem(Identifier id, Function<Item.Properties, I> factory, Consumer<Item.Properties> propertyBuilder) {
         return IRegistryHelper.INSTANCE.registerItem(id, factory, propertyBuilder);
     }
 
-    static  <B extends Block> RegistryEntry<B> registerBlock(Identifier id, Function<BlockBehaviour.Properties, B> factory, Consumer<BlockBehaviour.Properties> propertyBuilder) {
+    static <B extends Block> RegistryEntry<B> registerBlock(Identifier id, Function<BlockBehaviour.Properties, B> factory, Consumer<BlockBehaviour.Properties> propertyBuilder) {
         return IRegistryHelper.INSTANCE.registerBlock(id, factory, propertyBuilder);
     }
 
-    static  <B extends Block, I extends BlockItem> RegistryPair<B, I> registerBlockWithItem(Identifier id, Function<BlockBehaviour.Properties, B> blockFactory, Consumer<BlockBehaviour.Properties> blockPropertyBuilder, BiFunction<B, Item.Properties, I> itemFactory, Consumer<Item.Properties> itemPropertyBuilder) {
+    static <B extends Block, I extends BlockItem> RegistryPair<B, I> registerBlockWithItem(Identifier id, Function<BlockBehaviour.Properties, B> blockFactory, Consumer<BlockBehaviour.Properties> blockPropertyBuilder, BiFunction<B, Item.Properties, I> itemFactory, Consumer<Item.Properties> itemPropertyBuilder) {
         return IRegistryHelper.INSTANCE.registerBlockWithItem(id, blockFactory, blockPropertyBuilder, itemFactory, itemPropertyBuilder);
     }
 
-    static  <B extends Block> RegistryPair<B, BlockItem> registerBlockWithItem(Identifier id, Function<BlockBehaviour.Properties, B> blockFactory, Consumer<BlockBehaviour.Properties> blockPropertyBuilder) {
+    static <B extends Block> RegistryPair<B, BlockItem> registerBlockWithItem(Identifier id, Function<BlockBehaviour.Properties, B> blockFactory, Consumer<BlockBehaviour.Properties> blockPropertyBuilder) {
         return IRegistryHelper.INSTANCE.registerBlockWithItem(id, blockFactory, blockPropertyBuilder);
+    }
+
+    static void registerNeoForge(String modId, Object eventBus) {
+        IRegistryHelper.INSTANCE.registerNeoForge(modId, eventBus);
     }
 }

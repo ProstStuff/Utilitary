@@ -14,10 +14,18 @@ import java.util.function.Supplier;
 public class NeoForgeRegistryHelper implements IRegistryHelper {
     public static final Map<String, Map<Registry<?>, DeferredRegister<?>>> REGISTRIES = new HashMap<>();
 
+    @Deprecated
     public void registerFor(String modId, IEventBus eventBus) {
-        Map<Registry<?>, DeferredRegister<?>> registrations = REGISTRIES.get(modId);
-        if (registrations == null) return;
-        registrations.values().forEach(deferredRegister -> deferredRegister.register(eventBus));
+        registerNeoForge(modId, eventBus);
+    }
+
+    @Override
+    public void registerNeoForge(String modId, Object eventBus) {
+        if (eventBus instanceof IEventBus bus) {
+            Map<Registry<?>, DeferredRegister<?>> registrations = REGISTRIES.get(modId);
+            if (registrations == null) return;
+            registrations.values().forEach(deferredRegister -> deferredRegister.register(bus));
+        }
     }
 
     @SuppressWarnings("unchecked")

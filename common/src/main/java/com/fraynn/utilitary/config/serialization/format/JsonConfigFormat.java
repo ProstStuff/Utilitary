@@ -1,14 +1,14 @@
 package com.fraynn.utilitary.config.serialization.format;
 
+import com.fraynn.utilitary.config.ConfigConstants;
+import com.fraynn.utilitary.config.ConfigType;
+import com.fraynn.utilitary.config.serialization.metadata.ConfigMetadata;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.Strictness;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
-import com.fraynn.utilitary.config.ConfigConstants;
-import com.fraynn.utilitary.config.ConfigType;
-import com.fraynn.utilitary.config.serialization.metadata.ConfigMetadata;
 import org.jspecify.annotations.NonNull;
 
 import java.io.IOException;
