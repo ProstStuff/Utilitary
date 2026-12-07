@@ -24,7 +24,7 @@ tasks.named("jar", Jar) {
 }
 
 tasks.named("sourcesJar", Jar) {
-    enabled = true
+    enabled = false
     archiveFileName.set("${mod_id}-${version}+${mod_jar_version}-${project.name}-sources.jar")
 }
 
@@ -49,9 +49,12 @@ publishing {
     }
 }
 
+def modName = providers.gradleProperty("mod_name").get()
+def licenseFile = rootProject.file("LICENSE")
+
 tasks.withType(Jar).configureEach {
-    from(rootProject.layout.projectDirectory.file("LICENSE")) {
-        rename { "${it}_${rootProject.providers.gradleProperty("mod_name").get()}" }
+    from(licenseFile) {
+        rename("LICENSE", "LICENSE_${modName}")
     }
 }
 
