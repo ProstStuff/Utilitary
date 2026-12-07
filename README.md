@@ -31,10 +31,10 @@ repositories {
 
 dependencies {
     // In Common gradle
-    compileOnly "com.github.ProstStuff:Utilitary:<version>+<minecraft_version>-common"
+    compileOnly "com.github.ProstStuff.Utilitary:common:<version>-<minecraft_version>"
     // In Fabric gradle
-    implementation "com.github.ProstStuff:Utilitary:<version>+<minecraft_version>-fabric"
+    implementation "com.github.ProstStuff.Utilitary:fabric:<version>-<minecraft_version>"
     // In NeoForge gradle
-    implementation "com.github.ProstStuff:Utilitary:<version>+<minecraft_version>-neoforge"
+    implementation "com.github.ProstStuff.Utilitary:neoforge:<version>-<minecraft_version>"
 }
 ```

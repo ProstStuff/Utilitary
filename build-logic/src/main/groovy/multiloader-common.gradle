@@ -35,12 +35,12 @@ tasks.named("javadocJar", Jar) {
 
 publishing {
     publications {
-        // This Maven publication format is `<groupId> : <artifactId> - <platform> : <version> + <minecraft_version>`
-        // For example: com.fraynn:utilitary:1.2.0+26.1-fabric
         register("mavenJava", MavenPublication) {
             from components.java
-            artifactId = "${mod_id}"
-            version = "${version}+${mod_jar_version}-${project.name}"
+
+            groupId = "${project.group}.${mod_id}"
+            artifactId = project.name
+            version = "${project.version}-${mod_jar_version}"
         }
     }
 
