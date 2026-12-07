@@ -5,23 +5,23 @@ pluginManagement {
         exclusiveContent {
             forRepository {
                 maven {
-                    name = 'Fabric'
-                    url = uri('https://maven.fabricmc.net')
+                    name = "Fabric"
+                    url = uri("https://maven.fabricmc.net")
                 }
             }
             filter {
-                includeGroupAndSubgroups('net.fabricmc')
+                includeGroupAndSubgroups("net.fabricmc")
             }
         }
     }
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+    id "org.gradle.toolchains.foojay-resolver-convention" version "1.0.0"
 }
 
-rootProject.name = 'Utilitary'
-includeBuild('build-logic')
-include('common')
-include('fabric')
-include('neoforge')
+rootProject.name = "Utilitary"
+includeBuild("build-logic")
+include("common")
+include("fabric")
+include("neoforge")

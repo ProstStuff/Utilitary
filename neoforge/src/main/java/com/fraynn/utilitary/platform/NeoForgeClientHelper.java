@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 public class NeoForgeClientHelper implements IClientHelper {
-    private static final Map<String, List<LazyPhantom<KeyMapping>>> QUEUE = new HashMap<>();
+    public static final Map<String, List<LazyPhantom<KeyMapping>>> QUEUE = new HashMap<>();
 
     public void registerFor(String modId, IEventBus bus) {
         bus.addListener(RegisterKeyMappingsEvent.class, event -> {

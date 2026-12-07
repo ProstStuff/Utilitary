@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 public class NeoForgeRegistryHelper implements IRegistryHelper {
-    private static final Map<String, Map<Registry<?>, DeferredRegister<?>>> REGISTRIES = new HashMap<>();
+    public static final Map<String, Map<Registry<?>, DeferredRegister<?>>> REGISTRIES = new HashMap<>();
 
     public void registerFor(String modId, IEventBus eventBus) {
         Map<Registry<?>, DeferredRegister<?>> registrations = REGISTRIES.get(modId);

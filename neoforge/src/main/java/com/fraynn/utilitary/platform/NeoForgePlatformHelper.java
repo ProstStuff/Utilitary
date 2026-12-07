@@ -14,8 +14,8 @@ import java.util.Optional;
 
 public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
-    public @NonNull Platform getPlatform() {
-        return Platform.NEOFORGE;
+    public @NonNull ModPlatform getPlatform() {
+        return ModPlatform.NEOFORGE;
     }
 
     @Override

@@ -12,8 +12,8 @@ import java.util.Optional;
 
 public class FabricPlatformHelper implements IPlatformHelper {
     @Override
-    public @NonNull Platform getPlatform() {
-        return Platform.FABRIC;
+    public @NonNull ModPlatform getPlatform() {
+        return ModPlatform.FABRIC;
     }
 
     @Override

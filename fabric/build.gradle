@@ -1,50 +1,70 @@
 plugins {
-    id 'multiloader-loader'
-    id 'net.fabricmc.fabric-loom'
+    id "multiloader-loader"
+    id "net.fabricmc.fabric-loom"
 }
+
 dependencies {
-    minecraft("com.mojang:minecraft:${minecraft_version}")
-    implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
-    implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
     implementation "de.marhali:json5-java:${json5_version}"
 
     include "de.marhali:json5-java:${json5_version}"
 }
 
 loom {
-    def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
+    def aw = project(":common").file("src/main/resources/${mod_id}.accesswidener")
+
     if (aw.exists()) {
         accessWidenerPath.set(aw)
     }
+
+    runs.configureEach {
+        generateRunConfig = true
+    }
+
     runs {
         client {
             client()
-            setConfigName('Fabric Client')
-            ideConfigGenerated(true)
-            runDir('runs/client')
+            displayName = "Fabric Client"
+            runDirectory = file("runs/client")
         }
+
         server {
             server()
-            setConfigName('Fabric Server')
-            ideConfigGenerated(true)
-            runDir('runs/server')
+            displayName = "Fabric Server"
+            runDirectory = file("runs/server")
+        }
+
+        /*datagen {
+            inherit client
+            displayName = "Fabric Data"
+            runDirectory = file("runs/data")
+            jvmArguments.addAll "-Dfabric-api.datagen", "-Dfabric-api.datagen.output-dir=${project(':common').file('src/generated/resources').absolutePath}"
+            programArguments.addAll "--mod", mod_id as String, "--all", "--existing", file("src/main/resources").absolutePath
+        }*/
+    }
+}
+
+sourceSets.main.resources {
+    srcDir project(':common').file('src/generated/resources')
+}
+
+def loaderAttribute = Attribute.of("io.github.mcgradleconventions.loader", String)
+["apiElements", "runtimeElements", "sourcesElements", "javadocElements", "includeInternal", "modCompileClasspath"].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, "fabric")
         }
     }
 }
 
-def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
-['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
-    configurations.named(variant) {
-        attributes {
-            attribute(loaderAttribute, 'fabric')
-        }
-    }
-}
 sourceSets.configureEach {
-    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant->
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
         configurations.named(variant) {
             attributes {
-                attribute(loaderAttribute, 'fabric')
+                attribute(loaderAttribute, "fabric")
             }
         }
     }
