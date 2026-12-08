@@ -1,21 +1,19 @@
 # Utilitary
 
-A Minecraft library that provide extensive configuration, utilities, tweaks, and abstractions
-to help with mod multi-platform development.
+[Documentation](https://fraynn.pages.dev/utilitary/intro) | [Modrinth](https://modrinth.com/mod/utilitary)
 
-This library is mainly for Fraynn's / ProstStuff's mod development.
-Using it in your projects is generally not recommended since there will be many breaking/experimental changes.
+The official library for Utilitary Minecraft library mod.
+
+---
+## Authors
+
+- [Fraynn](https://fraynn.pages.dev/):
+    - Programmer: ProstStuff
+    - Artist: Freyya (CallMeFreyya)
 
 ---
 
-## Features
-
-- Extensive configuration system that use Minecraft Codec class and can be saved in multiple file formats (using Minecraft Ops)
-- Multi-platform capability and utilities
-- Simplified Minecraft classes (e.g. Identifier, Registry)
-- EntityRenderState now contain the extracted entity UUID
-- GUI and rendering classes
-- Either, Tried, and Phantom utility
+[License (LGPL-3.0)](./LICENSE.md)
 
 ---
 
