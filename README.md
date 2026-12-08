@@ -9,7 +9,7 @@ The official library for Utilitary Minecraft library mod.
 
 - [Fraynn](https://fraynn.pages.dev/):
     - Programmer: ProstStuff
-    - Artist: Freyya (CallMeFreyya)
+    - Documentation Writer: Freyya (CallMeFreyya)
 
 ---
 
