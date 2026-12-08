@@ -34,6 +34,11 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
 
     @Override
+    public Path getGamePath() {
+        return FMLPaths.GAMEDIR.get();
+    }
+
+    @Override
     public @Nullable ModInfo getModInfo(String modId) {
         Optional<? extends ModContainer> container = ModList.get().getModContainerById(modId);
 

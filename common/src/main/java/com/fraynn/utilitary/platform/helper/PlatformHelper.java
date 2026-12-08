@@ -31,6 +31,14 @@ public interface PlatformHelper {
         return IPlatformHelper.INSTANCE.getConfigPath();
     }
 
+    static Path getGamePath() {
+        return IPlatformHelper.INSTANCE.getGamePath();
+    }
+
+    static Path getModsPath() {
+        return IPlatformHelper.INSTANCE.getModsPath();
+    }
+
     default String getPlatformName() {
         return IPlatformHelper.INSTANCE.getPlatformName();
     }

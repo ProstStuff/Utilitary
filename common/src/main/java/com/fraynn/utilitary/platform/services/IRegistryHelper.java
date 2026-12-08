@@ -13,16 +13,19 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+@ApiStatus.Internal
 public interface IRegistryHelper extends PlatformSpecificRegistration {
     IRegistryHelper INSTANCE = ServiceUtil.load(IRegistryHelper.class);
 
     <T> RegistryEntry<T> register(Registry<? super T> registry, Identifier id, Supplier<T> value);
+    <T> Registry<T> createRegistry(ResourceKey<Registry<T>> key, boolean sync);
 
     default <I extends Item> RegistryEntry<I> registerItem(Identifier id, Function<Item.Properties, I> factory, Consumer<Item.Properties> propertyBuilder) {
         return register(BuiltInRegistries.ITEM, id, () -> {

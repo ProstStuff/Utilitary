@@ -5,6 +5,7 @@ import com.fraynn.utilitary.platform.RegistryPair;
 import com.fraynn.utilitary.platform.services.IRegistryHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -18,6 +19,10 @@ import java.util.function.Supplier;
 public interface RegistryHelper {
     static <T> RegistryEntry<T> register(Registry<? super T> registry, Identifier id, Supplier<T> value) {
         return IRegistryHelper.INSTANCE.register(registry, id, value);
+    }
+
+    static <T> Registry<T> createRegistry(ResourceKey<Registry<T>> key, boolean sync) {
+        return IRegistryHelper.INSTANCE.createRegistry(key, sync);
     }
 
     static <I extends Item> RegistryEntry<I> registerItem(Identifier id, Function<Item.Properties, I> factory, Consumer<Item.Properties> propertyBuilder) {

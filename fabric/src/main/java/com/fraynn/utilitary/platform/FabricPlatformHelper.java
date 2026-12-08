@@ -32,6 +32,11 @@ public class FabricPlatformHelper implements IPlatformHelper {
     }
 
     @Override
+    public Path getGamePath() {
+        return FabricLoader.getInstance().getGameDir();
+    }
+
+    @Override
     public @Nullable ModInfo getModInfo(String modId) {
         Optional<ModContainer> modContainer = FabricLoader.getInstance().getModContainer(modId);
 
