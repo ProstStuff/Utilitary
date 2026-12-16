@@ -4,8 +4,10 @@ import com.fraynn.utilitary.platform.services.IClientHelper;
 import com.fraynn.utilitary.util.Phantom;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.util.Lazy;
 
 import java.util.ArrayList;
@@ -54,6 +56,11 @@ public class NeoForgeClientHelper implements IClientHelper {
         LazyPhantom<KeyMapping> lazy = new LazyPhantom<>(Lazy.of(() -> new KeyMapping(name, type, value, category, order)));
         QUEUE.computeIfAbsent(modId, (_) -> new ArrayList<>()).add(lazy);
         return lazy;
+    }
+
+    @Override
+    public void sendServerBoundPacket(CustomPacketPayload payload) {
+        ClientPacketDistributor.sendToServer(payload);
     }
 
     public record LazyPhantom<T>(Lazy<T> lazy) implements Phantom<T> {

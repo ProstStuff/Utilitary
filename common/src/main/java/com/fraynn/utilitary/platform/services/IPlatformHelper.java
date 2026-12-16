@@ -20,16 +20,4 @@ public interface IPlatformHelper {
 
     Path getConfigPath();
     Path getGamePath();
-
-    default Path getModsPath() {
-        return getGamePath().resolve("mods");
-    }
-
-    default String getPlatformName() {
-        return getPlatform().getSerializedName();
-    }
-
-    default String getEnvironmentName() {
-        return isDevelopmentEnvironment() ? "development" : "production";
-    }
 }

@@ -35,15 +35,16 @@ public interface PlatformHelper {
         return IPlatformHelper.INSTANCE.getGamePath();
     }
 
+
     static Path getModsPath() {
-        return IPlatformHelper.INSTANCE.getModsPath();
+        return getGamePath().resolve("mods");
     }
 
-    default String getPlatformName() {
-        return IPlatformHelper.INSTANCE.getPlatformName();
+    static String getPlatformName() {
+        return getPlatform().getSerializedName();
     }
 
-    default String getEnvironmentName() {
-        return IPlatformHelper.INSTANCE.getEnvironmentName();
+    static String getEnvironmentName() {
+        return isDevelopmentEnvironment() ? "development" : "production";
     }
 }
