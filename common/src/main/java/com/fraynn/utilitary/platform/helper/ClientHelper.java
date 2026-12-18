@@ -21,13 +21,13 @@ public interface ClientHelper {
     }
 
 
-    static void sendServerBoundPacket(CustomPacketPayload payload) {
+    static void sendServerboundPacket(CustomPacketPayload payload) {
         IClientHelper.INSTANCE.sendServerboundPacket(payload);
     }
 
     static void sendServerboundPacket(CustomPacketPayload... payloads) {
         for (CustomPacketPayload payload : payloads) {
-            sendServerBoundPacket(payload);
+            sendServerboundPacket(payload);
         }
     }
 
