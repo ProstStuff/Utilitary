@@ -26,17 +26,17 @@ java {
 // Jar Name Format
 tasks.named("jar", Jar) {
     // `<mod_id> - <version> + <minecraft_version> - <platform>.jar`; utilitary-1.2.0+26.1-fabric.jar
-    archiveFileName.set("${mod_id}-${version}+${mod_jar_version}-${project.name}.jar")
+    archiveFileName.set("${mod_id}-${version}+${minecraft_version}-${project.name}.jar")
 }
 
 tasks.named("sourcesJar", Jar) {
     enabled = true
-    archiveFileName.set("${mod_id}-${version}+${mod_jar_version}-${project.name}-sources.jar")
+    archiveFileName.set("${mod_id}-${version}+${minecraft_version}-${project.name}-sources.jar")
 }
 
 tasks.named("javadocJar", Jar) {
     enabled = false
-    archiveFileName.set("${mod_id}-${version}+${mod_jar_version}-${project.name}-javadoc.jar")
+    archiveFileName.set("${mod_id}-${version}+${minecraft_version}-${project.name}-javadoc.jar")
 }
 
 publishing {
@@ -46,7 +46,7 @@ publishing {
 
             groupId = "${project.group}.${mod_id}"
             artifactId = project.name
-            version = "${project.version}-${mod_jar_version}"
+            version = "${project.version}-${minecraft_version}"
         }
     }
 
