@@ -16,5 +16,5 @@ public interface IClientHelper extends PlatformSpecificRegistration {
     Phantom<KeyMapping> registerKeyMapping(String modId, String name, InputConstants.Type type, int value, KeyMapping.Category category);
     Phantom<KeyMapping> registerKeyMapping(String modId, String name, InputConstants.Type type, int value, KeyMapping.Category category, int order);
 
-    void sendServerBoundPacket(CustomPacketPayload payload);
+    void sendServerboundPacket(CustomPacketPayload payload);
 }

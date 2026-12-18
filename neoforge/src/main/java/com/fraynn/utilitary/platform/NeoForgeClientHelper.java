@@ -59,7 +59,7 @@ public class NeoForgeClientHelper implements IClientHelper {
     }
 
     @Override
-    public void sendServerBoundPacket(CustomPacketPayload payload) {
+    public void sendServerboundPacket(CustomPacketPayload payload) {
         ClientPacketDistributor.sendToServer(payload);
     }
 

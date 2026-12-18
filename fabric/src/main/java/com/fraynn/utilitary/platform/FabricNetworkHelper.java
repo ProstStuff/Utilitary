@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class FabricNetworkHelper implements INetworkHelper {
     @Override
-    public void sendClientBoundPacket(ServerPlayer player, CustomPacketPayload payload) {
+    public void sendClientboundPacket(ServerPlayer player, CustomPacketPayload payload) {
         ServerPlayNetworking.send(player, payload);
     }
 }

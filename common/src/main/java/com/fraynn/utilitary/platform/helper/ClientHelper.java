@@ -22,10 +22,10 @@ public interface ClientHelper {
 
 
     static void sendServerBoundPacket(CustomPacketPayload payload) {
-        IClientHelper.INSTANCE.sendServerBoundPacket(payload);
+        IClientHelper.INSTANCE.sendServerboundPacket(payload);
     }
 
-    static void sendServerBoundPacket(CustomPacketPayload... payloads) {
+    static void sendServerboundPacket(CustomPacketPayload... payloads) {
         for (CustomPacketPayload payload : payloads) {
             sendServerBoundPacket(payload);
         }

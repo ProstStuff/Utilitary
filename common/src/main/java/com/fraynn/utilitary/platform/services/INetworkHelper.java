@@ -7,5 +7,5 @@ import net.minecraft.server.level.ServerPlayer;
 public interface INetworkHelper {
     INetworkHelper INSTANCE = ServiceUtil.load(INetworkHelper.class);
 
-    void sendClientBoundPacket(ServerPlayer player, CustomPacketPayload payload);
+    void sendClientboundPacket(ServerPlayer player, CustomPacketPayload payload);
 }

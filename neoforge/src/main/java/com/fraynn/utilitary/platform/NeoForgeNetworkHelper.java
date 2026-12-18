@@ -7,7 +7,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 public class NeoForgeNetworkHelper implements INetworkHelper {
     @Override
-    public void sendClientBoundPacket(ServerPlayer player, CustomPacketPayload payload) {
+    public void sendClientboundPacket(ServerPlayer player, CustomPacketPayload payload) {
         PacketDistributor.sendToPlayer(player, payload);
     }
 }

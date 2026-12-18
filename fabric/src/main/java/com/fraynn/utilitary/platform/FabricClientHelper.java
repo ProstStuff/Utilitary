@@ -28,7 +28,7 @@ public class FabricClientHelper implements IClientHelper {
     }
 
     @Override
-    public void sendServerBoundPacket(CustomPacketPayload payload) {
+    public void sendServerboundPacket(CustomPacketPayload payload) {
         ClientPlayNetworking.send(payload);
     }
 }
